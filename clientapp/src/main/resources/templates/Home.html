@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/styleHome.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <title>GarageOne — Home</title>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <a class="logo fw-bold" href="#">
+                <i class="bi bi-columns-gap me-1 text-primary"></i>Garage<span>One</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#services">Layanan</a></li>
+                    <li><a href="#pricing">Harga</a></li>
+                    <li><a href="#testimonials">Testimoni</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#about">Tentang Kami</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-outline-primary me-2" href="/login" th:href="@{/login}">Masuk</a>
+                        <a class="btn btn-primary" href="/register" th:href="@{/register}">Daftar</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero" style="background-image: url('/assets/home/hero-section.jpg');">
+        <div class="container">
+            <h1>Kelola Bengkel Lebih Cepat & Rapi</h1>
+            <p>
+                Pantau komponen, layanan, servis, dan transaksi dalam satu dashboard
+                modern.
+            </p>
+            <a href="/register" th:href="@{/register}" class="btn">
+                <i class="bi bi-rocket-takeoff me-1"></i> Mulai Gratis</a>
+            <a href="#services" class="btn">Fitur</a>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <h2>Layanan yang Tersedia</h2>
+            <div class="service-list">
+                <div class="service-item">
+                    <img src="/assets/home/mesin.jpg" alt="Perbaikan Mesin" />
+                    <h3>Perbaikan Mesin</h3>
+                    <p>Layanan perbaikan mesin kendaraan dengan teknologi terkini.</p>
+                </div>
+                <div class="service-item">
+                    <img src="/assets/home/oli.jpg" alt="Ganti Oli" />
+                    <h3>Ganti Oli</h3>
+                    <p>Penggantian oli berkualitas untuk performa optimal.</p>
+                </div>
+                <div class="service-item">
+                    <img src="/assets/home/rem.jpg" alt="Pengecekan Rem" />
+                    <h3>Pengecekan Rem</h3>
+                    <p>Inspeksi dan perbaikan sistem rem untuk keselamatan.</p>
+                </div>
+                <div class="service-item">
+                    <img src="/assets/home/cuci.jpg" alt="Cuci Mobil" />
+                    <h3>Cuci Mobil</h3>
+                    <p>Cuci bersih dan kilap dengan peralatan modern.</p>
+                </div>
+                <div class="service-item">
+                    <img src="/assets/home/kaki.jpg" alt="Servis Kaki-kaki" />
+                    <h3>Servis Kaki-kaki</h3>
+                    <p>Perbaikan suspensi dan roda untuk kenyamanan berkendara.</p>
+                </div>
+                <div class="service-item">
+                    <img src="/assets/home/lainnya.jpg" alt="Layanan Lainnya" />
+                    <h3>Layanan Lainnya</h3>
+                    <p>Service ringan, tuning, dan perawatan rutin.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <div class="container">
+            <h2>Harga Layanan</h2>
+            <div class="price-list">
+                <div class="price-item">
+                    <h3>Ganti Oli</h3>
+                    <p>Rp 50.000 - Rp 100.000</p>
+                </div>
+                <div class="price-item">
+                    <h3>Perbaikan Mesin</h3>
+                    <p>Estimasi: Rp 200.000 - Rp 500.000</p>
+                </div>
+                <div class="price-item">
+                    <h3>Paket Lengkap</h3>
+                    <p>Rp 300.000 (diskon 10% untuk paket)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <div class="container">
+            <h2>Testimoni Pelanggan</h2>
+            <div class="testimonial-list">
+                <div class="testimonial-item">
+                    <p>"Layanan cepat dan teknisi ramah. Sangat puas!"</p>
+                    <div class="stars">★★★★★</div>
+                    <p>- Ahmad S.</p>
+                </div>
+                <div class="testimonial-item">
+                    <p>"Harga terjangkau dan hasil perbaikan bagus."</p>
+                    <div class="stars">★★★★★</div>
+                    <p>- Siti R.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <div class="container">
+            <h2>Galeri Foto</h2>
+            <div class="gallery-grid">
+                <img src="/assets/home/bengkel1.jpg" alt="Bengkel" />
+                <img src="/assets/home/bengkel2.jpg" alt="Bengkel" />
+                <img src="/assets/home/bengkel3.jpg" alt="Bengkel" />
+                <img src="/assets/home/bengkel4.jpg" alt="Bengkel" />
+                <img src="/assets/home/bengkel5.jpg" alt="Bengkel" />
+                <img src="/assets/home/bengkel6.jpg" alt="Bengkel" />
+            </div>
+        </div>
+    </section>
+
+    <section id="advantages">
+        <div class="container">
+            <h2>Keunggulan Bengkel</h2>
+            <div class="advantage-list">
+                <div class="advantage-item">
+                    <img src="https://cdn-icons-png.flaticon.com/512/4379/4379542.png" alt="Harga Kompetitif" />
+                    <h3>Harga Kompetitif</h3>
+                    <p>Tarif terjangkau tanpa mengurangi kualitas.</p>
+                </div>
+                <div class="advantage-item">
+                    <img src="https://cdn-icons-png.flaticon.com/512/4089/4089678.png" alt="Teknisi Berpengalaman" />
+                    <h3>Teknisi Berpengalaman</h3>
+                    <p>Tim ahli dengan sertifikasi resmi.</p>
+                </div>
+                <div class="advantage-item">
+                    <img src="/assets/home/fast.png" alt="Layanan Cepat" />
+                    <h3>Layanan Cepat</h3>
+                    <p>Perbaikan dalam waktu singkat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>Tentang Kami</h2>
+            <div class="content">
+                <img src="/assets/home/tim.jpg" alt="Logo Bengkel" />
+                <div>
+                    <p>
+                        Bengkel GarageOne adalah bengkel terpercaya yang berkomitmen untuk
+                        memberikan layanan perbaikan kendaraan terbaik. Visi kami adalah
+                        menjadi mitra utama dalam menjaga performa kendaraan Anda, dengan
+                        misi memberikan solusi cepat, aman, dan ekonomis.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="social-proof" class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="mb-4">Mitra Kami</h2>
+    <p class="mb-5">Kami bekerja sama dengan berbagai merek otomotif terkemuka untuk memberikan layanan terbaik.</p>
+    <div class="row justify-content-center g-4">
+      <div class="col-6 col-md-2">
+        <img src="/assets/home/toyota.png" alt="Toyota" class="img-fluid grayscale hover-scale">
+      </div>
+      <div class="col-6 col-md-2">
+        <img src="/assets/home/honda.png" alt="Honda" class="img-fluid grayscale hover-scale">
+      </div>
+      <div class="col-6 col-md-2">
+        <img src="/assets/home/wuling.png" alt="Wuling" class="img-fluid grayscale hover-scale">
+      </div>
+      <div class="col-6 col-md-2">
+        <img src="/assets/home/mitsubishi.png" alt="Mitsubishi" class="img-fluid grayscale hover-scale">
+      </div>
+      <div class="col-6 col-md-2">
+        <img src="/assets/home/suzuki.png" alt="Suzuki" class="img-fluid grayscale hover-scale">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+    <section id="contact">
+        <div class="container">
+            <h2>Kontak Kami</h2>
+            <div class="contact-info">
+                <div>
+                    <p><strong>Alamat:</strong> Jl. Gn. Batu Dalam, RT.03/RW.01, Pasirkaliki, Kec. Cimahi Utara, Kota Cimahi, Jawa Barat 40514</p>
+                    <p><strong>Telepon:</strong> 0812-3456-7890</p>
+                    <p><strong>Email:</strong> infobengkel@garageone.com</p>
+                </div>
+                <div>
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63376.559934181125!2d107.49486074863282!3d-6.8864116999999965!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e5925393516f%3A0x3b05935d7c6d9af4!2sOne&#39;s%20Garage!5e0!3m2!1sen!2sid!4v1762684660567!5m2!1sen!2sid"
+                        width="600" height="450" style="border: 0" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+    <div class="container">
+        <div class="social-links">
+            <!-- Instagram Logo -->
+            <i class="fab fa-instagram"></i>
+            <!-- Facebook Logo -->
+            <i class="fab fa-facebook"></i>
+            <!-- WhatsApp Logo -->
+            <i class="fab fa-whatsapp"></i>
+        </div>
+        <p>&copy; 2025 GarageOne.</p>
+    </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

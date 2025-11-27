@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<!-- xmlns:th adalah namespace agar Thymeleaf aktif di file HTML ini -->
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>User Dashboard — GarageOne</title>
+    <!-- Bootstrap 5.3 CDN -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <!-- Google Font: Poppins -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/styleUser.css}" />
+  </head>
+  <body>
+    <!-- Wrapper Aplikasi Utama -->
+    <div class="app-wrapper">
+      <!-- ===== BAGIAN NAVBAR ===== -->
+      <nav class="navbar navbar-expand-lg bg-body-tertiary app-navbar">
+        <div class="container-fluid">
+          <!-- Tombol Toggle Sidebar (Mode Mobile) -->
+          <button
+            class="btn d-lg-none me-2"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#mobileSidebar"
+            aria-controls="mobileSidebar"
+            aria-label="Toggle sidebar"
+          >
+            <i class="bi bi-list fs-4"></i>
+          </button>
+
+          <!-- Tombol Toggle Sidebar (Mode Desktop) -->
+          <button
+            class="btn d-none d-lg-block me-2"
+            type="button"
+            id="desktopSidebarToggle"
+          >
+            <i class="bi bi-list fs-4"></i>
+          </button>
+
+          <!-- Logo/Brand Navbar -->
+          <a class="navbar-brand fw-bold" th:href="@{/user}">
+            <i class="bi bi-columns-gap me-1"></i> GarageOne
+          </a>
+
+          <!-- Form Pencarian (Hanya Desktop) -->
+          <form class_comment="d-none d-lg-flex" role="search">
+            <div
+              class="input-group d-none d-lg-flex ms-lg-2 flex-grow-1"
+              style="max-width: 420px"
+            >
+              <span class="input-group-text bg-transparent border-end-0"
+                ><i class="bi bi-search"></i
+              ></span>
+              <input
+                class="form-control border-start-0"
+                type="search"
+                placeholder="Search…"
+                aria-label="Search"
+              />
+            </div>
+          </form>
+
+          <!-- Tombol Sebelah Kanan Navbar (Desktop) -->
+          <ul class="navbar-nav ms-auto align-items-center d-none d-lg-flex">
+            <!-- Tombol Ganti Tema / Change Theme (Desktop) -->
+            <li class="nav-item me-2">
+              <button
+                class="btn btn-outline-secondary"
+                id="themeToggle"
+                type="button"
+                title="Toggle theme"
+              >
+                <i class="bi bi-sun-fill" id="iconLight"></i>
+                <i class="bi bi-moon-stars-fill d-none" id="iconDark"></i>
+              </button>
+            </li>
+
+            <!-- Tombol Notifikasi / Notification (Desktop) -->
+            <li class="nav-item dropdown me-2">
+              <a
+                class="nav-link position-relative"
+                href="#"
+                data-bs-toggle="dropdown"
+              >
+                <i class="bi bi-bell"></i>
+                <span
+                  class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                  >3</span
+                >
+              </a>
+              <div class="dropdown-menu dropdown-menu-end">
+                <h6 class="dropdown-header">Notifications</h6>
+                <a class="dropdown-item" href="#">New user registered</a>
+                <a class="dropdown-item" href="#">Server restarted</a>
+                <a class="dropdown-item" href="#">Weekly report ready</a>
+              </div>
+            </li>
+
+            <!-- Dropdown Profil Pengguna (Desktop) -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link d-flex align-items-center"
+                href="#"
+                data-bs-toggle="dropdown"
+              >
+                <img
+                  src="https://i.pravatar.cc/32?u=user"
+                  class="rounded-circle me-2"
+                  width="28"
+                  height="28"
+                  alt="avatar"
+                />
+                <!-- Tampilkan nama dari sesi clientapp -->
+                <span
+                  class="d-none d-sm-inline"
+                  th:text="${nama != null ? nama : username}"
+                  >User</span
+                >
+              </a>
+              <div class="dropdown-menu dropdown-menu-end">
+                <a class="dropdown-item" href="#"
+                  ><i class="bi bi-person me-2"></i>Profile</a
+                >
+                <a class="dropdown-item" href="#"
+                  ><i class="bi bi-gear me-2"></i>Settings</a
+                >
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" th:href="@{/logout}"
+                  ><i class="bi bi-box-arrow-right me-2"></i>Logout</a
+                >
+              </div>
+            </li>
+          </ul>
+        </div>
+      </nav>
+      <!-- ===== AKHIR NAVBAR ===== -->
+
+      <!-- ===== SIDEBAR MOBILE (OFFCANVAS) ===== -->
+      <div
+        class="offcanvas offcanvas-start d-lg-none"
+        tabindex="-1"
+        id="mobileSidebar"
+        aria-labelledby="mobileSidebarLabel"
+      >
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title fw-bold" id="mobileSidebarLabel">
+            <i class="bi bi-columns-gap me-1"></i> GarageOne
+          </h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="offcanvas"
+            aria-label="Close"
+          ></button>
+        </div>
+
+        <div class="offcanvas-body d-flex flex-column">
+          <!-- Form Pencarian (Mobile) -->
+          <form class="mb-3" role="search">
+            <div class="input-group">
+              <span class="input-group-text bg-transparent border-end-0"
+                ><i class="bi bi-search"></i
+              ></span>
+              <input
+                class="form-control border-start-0"
+                type="search"
+                placeholder="Search…"
+                aria-label="Search"
+              />
+            </div>
+          </form>
+
+          <!-- Navigasi Akun (Mobile) -->
+          <div class="sidebar-title">Account</div>
+          <nav class="nav flex-column nav-sidebar">
+            <a class="nav-link" href="#"
+              ><i class="bi bi-person"></i> Profile</a
+            >
+            <a class="nav-link" th:href="@{/logout}"
+              ><i class="bi bi-box-arrow-right"></i> Logout</a
+            >
+          </nav>
+
+          <!-- Navigasi Utama (Mobile) -->
+          <div class="sidebar-title">Overview</div>
+          <nav class="nav flex-column nav-sidebar">
+            <a class="nav-link active" th:href="@{/user}"
+              ><i class="bi bi-speedometer2"></i> Dashboard</a
+            >
+            <a class="nav-link" th:href="@{/user/vehicle}"
+              ><i class="bi bi-truck"></i> Vehicle</a
+            >
+            <a class="nav-link" th:href="@{/user/servis}"
+              ><i class="bi bi-wrench-adjustable"></i> Servis</a
+            >
+            <a class="nav-link" th:href="@{/user/history}"
+              ><i class="bi bi-clock-history"></i> History</a
+            >
+          </nav>
+
+          <!-- Navigasi User (Mobile) -->
+          <div class="sidebar-title">User</div>
+          <nav class="nav flex-column nav-sidebar">
+            <a class="nav-link" href="#"><i class="bi bi-gear"></i> Settings</a>
+            <a class="nav-link" href="#"
+              ><i class="bi bi-shield-check"></i> Security</a
+            >
+            <a class="nav-link" href="#"
+              ><i class="bi bi-question-circle"></i> Help & Support</a
+            >
+          </nav>
+
+          <!-- Tombol Ganti Tema / Change Theme (Mobile) -->
+          <div class="mt-auto pt-3 border-top">
+            <button
+              class="btn btn-outline-secondary w-100 d-flex align-items-center justify-content-center"
+              id="themeToggleMobile"
+              type="button"
+              title="Toggle theme"
+            >
+              <i class="bi bi-sun-fill" id="iconLightMobile"></i>
+              <i class="bi bi-moon-stars-fill d-none" id="iconDarkMobile"></i>
+              <span class="ms-2" id="themeToggleMobileText">Light Mode</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- ===== AKHIR SIDEBAR MOBILE ===== -->
+
+      <!-- ===== SIDEBAR DESKTOP ===== -->
+      <aside class="app-sidebar d-none d-lg-block">
+        <!-- Navigasi Utama (Desktop) -->
+        <div class="sidebar-title">Overview</div>
+        <nav class="nav flex-column nav-sidebar">
+          <a class="nav-link active" th:href="@{/user}"
+            ><i class="bi bi-speedometer2"></i> Dashboard</a
+          >
+          <a class="nav-link" th:href="@{/user/vehicle}"
+            ><i class="bi bi-truck"></i> Vehicle</a
+          >
+          <a class="nav-link" th:href="@{/user/servis}"
+            ><i class="bi bi-wrench-adjustable"></i> Servis</a
+          >
+          <a class="nav-link" th:href="@{/user/history}"
+            ><i class="bi bi-clock-history"></i> History</a
+          >
+        </nav>
+
+        <!-- Navigasi User (Desktop) -->
+        <div class="sidebar-title">User</div>
+        <nav class="nav flex-column nav-sidebar">
+          <a class="nav-link" href="#"><i class="bi bi-gear"></i> Settings</a>
+          <a class="nav-link" href="#"
+            ><i class="bi bi-shield-check"></i> Security</a
+          >
+          <a class="nav-link" href="#"
+            ><i class="bi bi-question-circle"></i> Help & Support</a
+          >
+        </nav>
+      </aside>
+      <!-- ===== AKHIR SIDEBAR DESKTOP ===== -->
+
+      <!-- ===== KONTEN UTAMA (MAIN) ===== -->
+      <main class="app-main">
+        <div class="container-fluid">
+          <!-- Baris Konten Atas (Profil & CTA) -->
+          <div class="row g-4 mb-4">
+            <!-- Bagian Profil Pengguna (di Konten) -->
+            <div class="col-xl-7">
+              <div class="card h-100">
+                <div class="card-body">
+                  <div class="d-flex align-items-center">
+                    <div class="me-3">
+                      <img
+                        src="https://i.pravatar.cc/60?u=user"
+                        class="rounded-circle"
+                        width="60"
+                        height="60"
+                        alt="avatar"
+                      />
+                    </div>
+                    <div>
+                      <!-- PERBAIKAN: Tampilkan nama dari model Thymeleaf -->
+                      <div
+                        class_comment="fs-5 fw-bold"
+                        class="fs-5 fw-bold"
+                        th:text="|Halo, ${nama}|"
+                        id="user-greeting"
+                      >
+                        Halo, User
+                      </div>
+
+                      <!-- ID DITAMBAHKAN: Ini akan diisi oleh JS -->
+                      <div class="text-secondary small" id="user-last-service">
+                        Memuat data servis...
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bagian CTA Servis (Change Colour di CSS) -->
+            <div class="col-xl-5">
+              <div class="card card-cta-service text-white shadow-sm h-100">
+                <div class="card-body p-3">
+                  <div class="row align-items-center">
+                    <div
+                      class="col-12 col-md-auto text-center text-md-start mb-3 mb-md-0"
+                    >
+                      <i class="bi bi-tools fs-2"></i>
+                    </div>
+                    <div class="col-12 col-md">
+                      <h6 class="fw-bold mb-1">
+                        Apakah Anda mau melakukan servis?
+                      </h6>
+                      <p class="mb-md-0 small">
+                        Jadwalkan servis Anda berikutnya dengan mudah.
+                      </p>
+                    </div>
+                    <div
+                      class="col-12 col-md-auto text-center text-md-end mt-3 mt-md-0"
+                    >
+                      <a
+                        th:href="@{/user/servis}"
+                        class="btn btn-sm btn-light fw-bold px-3"
+                      >
+                        Klik Disini
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- ===== Akhir Baris Konten Atas ===== -->
+
+          <hr class="my-4" />
+
+          <!-- ===== Bagian Daftar Kendaraan ===== -->
+          <h5 class="mb-3">Your Vehicles</h5>
+
+          <!-- ID DITAMBAHKAN: Container ini akan diisi oleh JS -->
+          <div class="row g-3" id="vehicle-list-container">
+            <!-- Loading indicator -->
+            <div class="col-12" id="vehicle-loading">
+              <p class="text-secondary">Memuat data kendaraan...</p>
+            </div>
+          </div>
+          <!-- ===== Akhir Bagian Daftar Kendaraan ===== -->
+        </div>
+      </main>
+      <!-- ===== AKHIR KONTEN UTAMA ===== -->
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- PERBAIKAN DI SINI: "DATA ISLAND" -->
+    <!-- Kita tanam userId di sini menggunakan Thymeleaf -->
+    <!-- JavaScript akan membaca data dari sini -->
+    <!-- ======================================================== -->
+    <script
+      id="user-data-island"
+      type="application/json"
+      th:inline="javascript"
+    >
+      {
+        "userId": /*[[${userId}]]*/ null
+      }
+    </script>
+    <!-- ======================================================== -->
+
+    <!-- ===== BAGIAN SCRIPT JAVASCRIPT ===== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- SCRIPT UI (TEMA & SIDEBAR) DIKEMBALIKAN KE HTML -->
+    <script>
+      // SCRIPT UNTUK GANTI TEMA (CHANGE THEME)
+      (function () {
+        const html = document.documentElement;
+        const KEY = "theme-preference";
+
+        function setTheme(mode) {
+          html.setAttribute("data-bs-theme", mode);
+          localStorage.setItem(KEY, mode);
+
+          // Update ikon desktop
+          const iconLight = document.getElementById("iconLight");
+          const iconDark = document.getElementById("iconDark");
+          if (iconLight && iconDark) {
+            iconLight.classList.toggle("d-none", mode !== "light");
+            iconDark.classList.toggle("d-none", mode !== "dark");
+          }
+
+          // Update ikon DAN TEKS mobile
+          const iconLightMobile = document.getElementById("iconLightMobile");
+          const iconDarkMobile = document.getElementById("iconDarkMobile");
+          const textMobile = document.getElementById("themeToggleMobileText");
+
+          if (iconLightMobile && iconDarkMobile && textMobile) {
+            iconLightMobile.classList.toggle("d-none", mode !== "light");
+            iconDarkMobile.classList.toggle("d-none", mode !== "dark");
+            textMobile.textContent =
+              mode === "dark" ? "Dark Mode" : "Light Mode";
+          }
+        }
+
+        // Ambil tema saat ini ATAU default ke "dark"
+        const currentTheme = localStorage.getItem(KEY) || "dark";
+        setTheme(currentTheme);
+
+        // Listener untuk tombol desktop
+        const btnDesktop = document.getElementById("themeToggle");
+        btnDesktop?.addEventListener("click", () =>
+          setTheme(
+            html.getAttribute("data-bs-theme") === "light" ? "dark" : "light"
+          )
+        );
+
+        // Listener untuk tombol mobile
+        const btnMobile = document.getElementById("themeToggleMobile");
+        btnMobile?.addEventListener("click", () =>
+          setTheme(
+            html.getAttribute("data-bs-theme") === "light" ? "dark" : "light"
+          )
+        );
+      })();
+
+      // SCRIPT UNTUK TOGGLE SIDEBAR (MODE DESKTOP)
+      (function () {
+        const wrapper = document.querySelector(".app-wrapper");
+        const toggleBtn = document.getElementById("desktopSidebarToggle");
+
+        if (wrapper && toggleBtn) {
+          // Cek preferensi user dari local storage
+          if (localStorage.getItem("sidebar-collapsed") === "true") {
+            wrapper.classList.add("sidebar-collapsed");
+          }
+
+          // Listener untuk tombol toggle sidebar desktop
+          toggleBtn.addEventListener("click", function () {
+            wrapper.classList.toggle("sidebar-collapsed");
+            // Simpan preferensi user
+            if (wrapper.classList.contains("sidebar-collapsed")) {
+              localStorage.setItem("sidebar-collapsed", "true");
+            } else {
+              localStorage.setItem("sidebar-collapsed", "false");
+            }
+          });
+        }
+      })();
+    </script>
+
+    <!-- SCRIPT DATA (userIndex.js) -->
+    <script th:src="@{/js/userIndex.js}" defer></script>
+  </body>
+</html>

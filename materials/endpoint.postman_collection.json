@@ -1,0 +1,471 @@
+{
+  "info": {
+    "name": "ServerApp API Collection"
+  },
+  "item": [
+    {
+      "name": "🧩 CRUD Admin",
+      "item": [
+        {
+          "name": "Get All Admins",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:9001/api/admins",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "9001",
+              "path": ["api", "admins"]
+            }
+          }
+        },
+        {
+          "name": "Get Admin by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:9001/api/admins/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "9001",
+              "path": ["api", "admins", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Admin",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Admin Baru\",\n  \"username\": \"adminbaru\",\n  \"password\": \"12345\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:9001/api/admins",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "9001",
+              "path": ["api", "admins"]
+            }
+          }
+        },
+        {
+          "name": "Update Admin",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Admin Update\",\n  \"username\": \"adminupdate\",\n  \"password\": \"67890\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:9001/api/admins/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "9001",
+              "path": ["api", "admins", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Admin",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "http://localhost:9001/api/admins/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "9001",
+              "path": ["api", "admins", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "👥 CRUD User",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:9001/api/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "9001",
+              "path": ["api", "users"]
+            }
+          }
+        },
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:9001/api/users/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "9001",
+              "path": ["api", "users", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Duwi Anjar\",\n  \"username\": \"duwiuser\",\n  \"password\": \"12345\",\n  \"no_hp\": \"082220649676\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:9001/api/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "9001",
+              "path": ["api", "users"]
+            }
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Budi Update\",\n  \"username\": \"budiup\",\n  \"password\": \"333333\",\n  \"no_hp\": \"082220649777\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:9001/api/users/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "9001",
+              "path": ["api", "users", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "http://localhost:9001/api/users/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "9001",
+              "path": ["api", "users", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🚗 CRUD Kendaraan",
+      "item": [
+        {
+          "name": "Get All Kendaraan",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:9001/api/kendaraan",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "9001",
+              "path": ["api", "kendaraan"]
+            }
+          }
+        },
+        {
+          "name": "Get Kendaraan by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:9001/api/kendaraan/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "9001",
+              "path": ["api", "kendaraan", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Kendaraan",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"noPolisi\": \"AB1234CD\",\n  \"merk\": \"Toyota\",\n  \"tipe\": \"Avanza\",\n  \"tahun\": 2020\n}"
+            },
+            "url": {
+              "raw": "http://localhost:9001/api/kendaraan/user/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "9001",
+              "path": ["api", "kendaraan", "user", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Kendaraan",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"noPolisi\": \"AB1234XY\",\n  \"merk\": \"Toyota\",\n  \"tipe\": \"Avanza Veloz\",\n  \"tahun\": 2021\n}"
+            },
+            "url": {
+              "raw": "http://localhost:9001/api/kendaraan/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "9001",
+              "path": ["api", "kendaraan", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Kendaraan",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "http://localhost:9001/api/kendaraan/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "9001",
+              "path": ["api", "kendaraan", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Kendaraan by User",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:9001/api/kendaraan/user/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "9001",
+              "path": ["api", "kendaraan", "user", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🛠 CRUD Servis",
+      "item": [
+        {
+          "name": "Get All Servis",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:9001/api/servis",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "9001",
+              "path": ["api", "servis"]
+            }
+          }
+        },
+        {
+          "name": "Get Servis by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:9001/api/servis/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "9001",
+              "path": ["api", "servis", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Servis by Kendaraan",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:9001/api/kendaraan/1/servis",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "9001",
+              "path": ["api", "kendaraan", "1", "servis"]
+            }
+          }
+        },
+        {
+          "name": "Create Servis",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tanggalMasuk\": \"2025-11-06\",\n  \"tanggalSelesai\": \"2025-11-10\",\n  \"status\": \"DIPROSES\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:9001/api/kendaraan/1/servis",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "9001",
+              "path": ["api", "kendaraan", "1", "servis"]
+            }
+          }
+        },
+        {
+          "name": "Update Servis",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tanggalMasuk\": \"2025-11-06\",\n  \"tanggalSelesai\": \"2025-11-12\",\n  \"status\": \"SELESAI\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:9001/api/servis/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "9001",
+              "path": ["api", "servis", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Servis",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "http://localhost:9001/api/servis/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "9001",
+              "path": ["api", "servis", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "info": {
+        "name": "ServerApp API Collection",
+        "_postman_id": "komponen-komponenservis-crud",
+        "description": "CRUD Komponen & KomponenServis",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+      },
+      "item": [
+        {
+          "name": "🧩 CRUD Komponen",
+          "item": [
+            {
+              "name": "Get All Komponen",
+              "request": {
+                "method": "GET",
+                "url": "http://localhost:9001/api/komponen"
+              }
+            },
+            {
+              "name": "Get Komponen by ID",
+              "request": {
+                "method": "GET",
+                "url": "http://localhost:9001/api/komponen/1"
+              }
+            },
+            {
+              "name": "Create Komponen",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nama\": \"Oli Mesin\",\n  \"harga\": 150000,\n  \"stock\": 20\n}"
+                },
+                "url": "http://localhost:9001/api/komponen"
+              }
+            },
+            {
+              "name": "Update Komponen",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"nama\": \"Oli Mesin Update\",\n  \"harga\": 160000,\n  \"stock\": 25\n}"
+                },
+                "url": "http://localhost:9001/api/komponen/1"
+              }
+            },
+            {
+              "name": "Delete Komponen",
+              "request": {
+                "method": "DELETE",
+                "url": "http://localhost:9001/api/komponen/1"
+              }
+            }
+          ]
+        },
+        {
+          "name": "🛠 CRUD KomponenServis",
+          "item": [
+            {
+              "name": "Get All KomponenServis",
+              "request": {
+                "method": "GET",
+                "url": "http://localhost:9001/api/komponen-servis"
+              }
+            },
+            {
+              "name": "Get KomponenServis by ID",
+              "request": {
+                "method": "GET",
+                "url": "http://localhost:9001/api/komponen-servis/1"
+              }
+            },
+            {
+              "name": "Create KomponenServis",
+              "request": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"servis\": { \"id\": 7 },\n  \"komponen\": { \"id\": 1 },\n  \"jumlah\": 1,\n  \"catatan\": \"Ganti oli mesin\"\n}"
+                },
+                "url": "http://localhost:9001/api/komponen-servis"
+              }
+            },
+            {
+              "name": "Update KomponenServis",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"servis\": { \"id\": 7 },\n  \"komponen\": { \"id\": 1 },\n  \"jumlah\": 2,\n  \"catatan\": \"Ganti oli mesin + filter\"\n}"
+                },
+                "url": "http://localhost:9001/api/komponen-servis/1"
+              }
+            },
+            {
+              "name": "Delete KomponenServis",
+              "request": {
+                "method": "DELETE",
+                "url": "http://localhost:9001/api/komponen-servis/1"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

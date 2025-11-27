@@ -1,0 +1,228 @@
+/* ===== VARS ===== */
+:root {
+  /* Dipakai layout flex (app-body) */
+  --sidebar-w: 240px;
+  /* Dipakai layout grid & offcanvas */
+  --sidebar-width: 260px;
+}
+
+/* ===== GLOBAL ===== */
+body {
+  font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  min-height: 100vh;
+}
+
+/* ===== LAYOUT: FLEX (app-body) ===== */
+.app-body {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-sidebar {
+  width: var(--sidebar-w);
+  flex: 0 0 var(--sidebar-w);
+  border-right: 1px solid rgba(0, 0, 0, .075);
+  padding: 1rem .75rem;
+}
+
+.app-main {
+  flex: 1;
+  padding: 1rem;
+}
+
+@media (max-width: 991.98px) {
+  .app-sidebar {
+    display: none !important;
+  }
+}
+
+/* ===== LAYOUT: GRID (opsional, jika pakai .app-wrapper) ===== */
+.app-wrapper {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "navbar navbar" "sidebar main";
+  min-height: 100vh;
+}
+
+.app-navbar {
+  grid-area: navbar;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  border-bottom: 1px solid rgba(0, 0, 0, .075);
+  backdrop-filter: saturate(180%) blur(6px);
+}
+
+.app-sidebar {
+  grid-area: sidebar;
+  background-color: var(--bs-body-bg);
+  position: sticky;
+  top: 56px;
+  height: calc(100vh - 56px);
+  overflow-y: auto;
+}
+
+.app-main {
+  grid-area: main;
+}
+
+/* Offcanvas sidebar width (mobile) */
+.offcanvas-start {
+  width: var(--sidebar-width);
+}
+
+/* ===== NAV / SIDEBAR ===== */
+.sidebar-title {
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--bs-secondary-color);
+  padding: .75rem 1rem .25rem;
+}
+
+.nav-sidebar .nav-link {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  padding: .5rem .75rem;
+  border-radius: .5rem;
+  color: var(--bs-body-color);
+  font-weight: 500;
+}
+
+.nav-sidebar .nav-link:hover,
+.nav-sidebar .nav-link:active {
+  background-color: rgba(var(--bs-primary-rgb), .1);
+  color: var(--bs-primary);
+}
+
+.nav-sidebar .nav-link .bi {
+  font-size: 1rem;
+}
+
+.nav-sidebar .nav-link .badge {
+  margin-left: auto;
+}
+
+.nav-sidebar .nav-link i {
+  width: 1.25rem;
+  display: inline-block;
+}
+
+/* ===== CARDS / KPI ===== */
+.kpi-card {
+  border-radius: 1rem;
+}
+
+.kpi-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(13, 110, 253, .12);
+}
+
+[data-bs-theme="dark"] .kpi-icon {
+  background: rgba(255, 255, 255, .08);
+}
+
+.delta-up {
+  color: var(--bs-success);
+}
+
+.delta-down {
+  color: var(--bs-danger);
+}
+
+/* ===== MINI LIST ===== */
+.mini-list .item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: .5rem 0;
+  border-bottom: 1px dashed rgba(0, 0, 0, .08);
+}
+
+[data-bs-theme="dark"] .mini-list .item {
+  border-bottom-color: rgba(255, 255, 255, .12);
+}
+
+.mini-badge {
+  min-width: 64px;
+  text-align: right;
+}
+
+/* ===== PROGRESS CAPSULE ===== */
+.capsule {
+  height: 10px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, .08);
+}
+
+.capsule > .bar {
+  height: 100%;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #0d6efd, #22c55e);
+}
+
+[data-bs-theme="dark"] .capsule {
+  background: rgba(255, 255, 255, .12);
+}
+
+/* ===== TABLES ===== */
+.table-hover tbody tr:hover {
+  background: rgba(0, 0, 0, .03);
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--bs-body-bg);
+  color: var(--bs-emphasis-color);
+  z-index: 1;
+  border-bottom: 1px solid var(--tbl-head-border, rgba(0, 0, 0, .15));
+}
+
+/* Hanya set variabel border untuk dark theme */
+[data-bs-theme="dark"] .table thead th {
+  --tbl-head-border: rgba(255, 255, 255, .15);
+}
+
+/* ===== FORMS / CONTROLS ===== */
+.input-compact .form-control,
+.input-compact .form-select {
+  height: 40px;
+}
+
+.table-actions .btn {
+  padding: .25rem .5rem;
+}
+
+.pagination .page-link {
+  border-radius: 50px;
+  margin: 0 .125rem;
+}
+
+.entries-info {
+  font-size: .9rem;
+}
+
+.select-multiple {
+  min-height: 120px;
+}
+
+.status-badge {
+  text-transform: capitalize;
+}
+
+/* ===== PAGE HEADER ===== */
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  flex-wrap: wrap;
+}

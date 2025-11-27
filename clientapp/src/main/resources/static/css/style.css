@@ -1,0 +1,40 @@
+/* ====== Global ====== */
+:root {
+  --brand: #0d6efd; /* Bootstrap primary */
+}
+body {
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, "Noto Sans", "Liberation Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif;
+}
+a { text-decoration: none; }
+.section-heading { font-weight: 700; letter-spacing: .3px; }
+.shadow-soft { box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+
+/* ====== Navbar ====== */
+.navbar-brand span { color: var(--brand); }
+
+/* ====== Hero ====== */
+.hero {
+  background: linear-gradient(180deg, rgba(13,110,253,.08), rgba(13,110,253,.03));
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.hero .lead { color: #5c6670; }
+
+/* ====== Feature cards ====== */
+.feature-icon {
+  width: 56px; height: 56px; display: grid; place-items:center;
+  border-radius: 14px; background: rgba(13,110,253,.1);
+}
+
+/* ====== Auth layout ====== */
+.auth-wrap {
+  min-height: 100vh; display: grid; place-items: center;
+  background: linear-gradient(180deg, rgba(13,110,253,.06), rgba(13,110,253,.02));
+}
+.auth-card { max-width: 440px; width: 100%; }
+
+/* ====== Footer ====== */
+footer a { color: inherit; opacity:.85 }
+footer a:hover { opacity:1 }

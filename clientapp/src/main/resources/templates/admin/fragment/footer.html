@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Fragment footer; parameter opsional: version -->
+<div th:fragment="appFooter(version='v1.0.0')">
+  <footer class="app-footer mt-4">
+    <div class="container-fluid d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-2 small">
+        <i class="bi bi-gear-wide-connected"></i>
+        <span>GarageOne Dashboard</span>
+        <span class="text-secondary">• <span th:text="${version}">v1.0.0</span></span>
+      </div>
+
+      <ul class="nav small">
+        <!-- Ubah href sesuai rute yang kamu punya -->
+        <li class="nav-item"><a class="nav-link px-2" th:href="@{/privacy}"  href="/privacy">Privacy</a></li>
+        <li class="nav-item"><a class="nav-link px-2" th:href="@{/terms}"    href="/terms">Terms</a></li>
+        <li class="nav-item"><a class="nav-link px-2" th:href="@{/docs}"     href="/docs">Docs</a></li>
+        <li class="nav-item"><a class="nav-link px-2" th:href="@{/support}"  href="/support">Support</a></li>
+      </ul>
+
+      <div class="small text-secondary">
+        © <span id="year"></span> GarageOne • Made with Kelompok 1
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auto-year kecil agar sekali pakai -->
+  <script>
+    (function(){ try{ document.getElementById('year').textContent = new Date().getFullYear(); }catch(e){} })();
+  </script>
+</div>
+</body>
+</html>

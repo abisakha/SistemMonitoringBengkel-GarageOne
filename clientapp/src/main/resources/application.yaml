@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: clientapp
+
+  # datasource:
+  #   url: jdbc:mysql://localhost:3306/bengkeldb
+  #   username: root
+  #   password:
+  #   driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # jpa:
+  #   hibernate:
+  #     ddl-auto: update
+  #   show-sql: true
+  #   properties:
+  #     hibernate:
+  #       format_sql: true
+  #       dialect: org.hibernate.dialect.MySQL8Dialect
+
+server:
+  port: 9002
+
+  thymeleaf:
+    cache: false  
